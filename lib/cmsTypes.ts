@@ -319,7 +319,7 @@ export const DEFAULT_PRESET_BLOCKS: PageBlock[] = [
     order: 2,
     style: { bgTheme: 'navy', paddingY: 'md', align: 'left', accentColor: '#C5A059' },
     data: {
-      aboutSummary: 'Merupakan tempat berkumpulnya para Aktivis Handal dibidang Hukum, Perizinan, Legalitas, Pengembangan dan Pelatihan SDM yang telah terkoneksi dalam satu pintu untuk dapat melayani kebutuhan Klien kami di Seluruh Indonesia.',
+      aboutSummary: 'Merupakan jaringan profesional yang terdiri atas para tenaga ahli dan praktisi berpengalaman di bidang Hukum, Legalitas, Perizinan, Perpajakan, Pertanahan, Keimigrasian serta pengembangan dan pelatihan sumber daya manusia (SDM). Seluruh bidang keahlian tersebut terintegrasi dalam satu kesatuan layanan untuk memberikan solusi profesional dan memenuhi berbagai kebutuhan klien di seluruh wilayah Indonesia.',
       offices: [
         { name: 'Kantor I', addr: 'Jl.M.H Thamrin No. 9 Lt 12, Kebon Sirih Menteng, DKI Jakarta, 10340' },
         { name: 'Kantor II', addr: 'Jl. Sunset Road No. 77, Lt.3, Kuta, Kec. Kuta, Badung, Bali, 80361' },
@@ -344,7 +344,7 @@ export const DEFAULT_PRESET_BLOCKS: PageBlock[] = [
       badge: 'SENTRAL EDUKASI & SOLUSI HUKUM',
       title: 'SENTRAL EDUKASI',
       highlight: 'DAN SOLUSI',
-      subtitle: 'Kami menyediakan layanan konsultasi dan pendampingan hukum, perizinan, perpajakan, serta legalitas usaha melalui pendekatan edukatif dan solutif. Konsultasikan kebutuhan hukum Anda bersama kami.',
+      subtitle: 'Kami menyediakan layanan konsultasi dan pendampingan Hukum, Legalitas, Perizinan, Perpajakan, Pertanahan, Keimigrasian serta Pengembangan SDM melalui pendekatan edukatif dan solutif. Konsultasikan kebutuhan hukum Anda bersama kami.',
       buttonText: 'LAYANAN KAMI',
       buttonUrl: '/services',
       secondaryBtnText: 'KONSULTASI SEKARANG',
@@ -362,12 +362,12 @@ export const DEFAULT_PRESET_BLOCKS: PageBlock[] = [
     style: { bgTheme: 'navy', paddingY: 'md', align: 'center', accentColor: '#C5A059' },
     data: {
       badge: 'SENTRAL EDUKASI & SOLUSI TERPADU',
-      title: 'Kesatuan Pelayanan Hukum, Legalitas & Pengembangan SDM',
-      subtitle: 'Didukung kolaborasi strategis bersama PT Sedana Legal Consultant (SELECO), SELECO Project, dan PT Teira Dwan Indonesia (MTI-Talenstory).',
+      title: 'Kesatuan Pelayanan Hukum, Legalitas, Perizinan, Perpajakan, Pertanahan, Keimigrasian & Pengembangan SDM',
+      subtitle: 'Didukung kolaborasi strategis bersama PT Seleco Swakarya Nusantara (Seleco Project), dan PT Teira Dwan Indonesia (MTI-Talenstory).',
       items: [
         { value: '448+', label: 'Total Cakupan Layanan' },
         { value: '34', label: 'Cakupan Perkara Hukum' },
-        { value: '411', label: 'Layanan Izin, Pajak & BPN' },
+        { value: '411', label: 'Layanan Hukum, Legalitas, Perizinan, Perpajakan, Pertanahan & Keimigrasian' },
         { value: '18', label: 'Kementerian Terkait' }
       ]
     }
@@ -390,7 +390,7 @@ export const DEFAULT_PRESET_BLOCKS: PageBlock[] = [
           desc: 'Kami siap mendampingi, memberikan pertimbangan, serta melakukan segala bentuk upaya hukum di Indonesia (Litigasi & Non-Litigasi).'
         },
         {
-          title: 'Perizinan & Legalitas (411 Layanan)',
+          title: 'Hukum, Legalitas, Perizinan, Perpajakan, Pertanahan & Keimigrasian (411 Layanan)',
           desc: 'Solusi praktis perlindungan aset dan legalitas bisnis. Kami mendampingi dari investasi awal hingga operasional lintas 18 Kementerian.'
         },
         {
@@ -509,7 +509,8 @@ export const DEFAULT_PRESET_BLOCKS: PageBlock[] = [
     data: {
       title: 'NARASUMBER HUKUM',
       paragraphs: [
-        'NARASUMBER HUKUM saat ini terdiri dari Firma Narasumber Hukum yang bekerjasama dengan PT Sedana Legal Consultant (SELECO) dan PT Teira Dwan Indonesia (MTI-Talenstory). Dengan ini menjadikan kami sebuah kesatuan pelayanan dalam sektor Hukum, Izin, dan Legalitas disertai dengan Pengembangan dan Pelatihan Sumber Daya Manusia. Kami mengaplikasikan pengetahuan, kemampuan, dan kreativitas yang maksimal untuk mencapai tujuan bersama dengan klien kami. Kami tersedia untuk memberikan layanan hukum, izin, legalitas, pengembangan dan pelatihan SDM yang efektif dan efisien secara tepat.',
+        'NARASUMBER HUKUM saat ini terdiri dari Narasumber Hukum yang bekerjasama dengan PT Seleco Swakarya Nusantara (Seleco Project), dan PT Teira Dwan Indonesia (MTI-Talenstory). Dengan ini menjadikan kami sebuah kesatuan pelayanan dalam sektor Hukum, Izin, dan Legalitas disertai dengan Pengembangan dan Pelatihan Sumber Daya Manusia.',
+        'Kami mengaplikasikan pengetahuan, kemampuan, dan kreativitas yang maksimal untuk mencapai tujuan bersama dengan klien kami. Kami tersedia untuk memberikan layanan Hukum, Legalitas, Perizinan, Perpajakan, Pertanahan, Keimigrasian, pengembangan dan pelatihan SDM yang efektif dan efisien secara tepat.',
         'Pendirian NARASUMBER HUKUM dilatarbelakangi oleh pemahaman akan pentingnya kualitas pelayanan, dan komitmen terhadap kepuasan klien. Kami percaya bahwa dengan menyediakan layanan yang lengkap serta berkualitas tinggi adalah solusi yang tepat untuk memberikan berbagai kemudahan dan kelegaan bagi klien kami.',
         'Kami yakin bahwa kolaborasi dalam tim kami menghasilkan kinerja maksimal dalam menangani dan menyelesaikan kebutuhan klien kami, karena tim kami berpengalaman dan terlatih serta terbiasa menghadapi berbagai perkara atau proyek dengan tingkat keahliannya yang tinggi.'
       ]
@@ -548,7 +549,7 @@ export const DEFAULT_PRESET_BLOCKS: PageBlock[] = [
     data: {
       badge: 'KATALOG LAYANAN RESMI',
       title: 'Layanan Terpadu Narasumber Hukum',
-      subtitle: 'Terbagi dalam 3 Divisi Utama: Pelayanan Hukum (34 Perkara), Pelayanan Perizinan & Legalitas (411 Layanan), serta Pelayanan Pelatihan & Pengembangan SDM (6 Program).'
+      subtitle: 'Terbagi dalam 3 Divisi Utama: Pelayanan Hukum (34 Perkara), Pelayanan Legalitas, Perizinan, Perpajakan, Pertanahan & Keimigrasian (411 Layanan), serta Pelayanan Pelatihan & Pengembangan SDM (6 Program).'
     }
   },
   {
@@ -718,7 +719,7 @@ export const INITIAL_CMS_DB: CmsDatabase = {
           <li><strong>Verifikasi Kesesuaian Tata Ruang (KKPR / KRK):</strong> Memastikan peruntukan lahan sesuai dengan rencana bisnis atau pembangunan gedung (PBG/SLF).</li>
           <li><strong>Pembuatan Akta PPAT & Peralihan Hak:</strong> Proses jual beli, hibah, waris, atau pemasukan ke dalam perusahaan (<em>inbreng</em>) wajib dilakukan secara sah di hadapan PPAT berwenang.</li>
         </ul>
-        <p>Tim Narasumber Hukum bersama PT Sedana Legal Consultant (SELECO) mendampingi klien secara menyeluruh mulai dari pengukuran ulang, konversi hak, pemecahan/penggabungan sertipikat, roya, hingga pembelaan hukum atas sengketa kepemilikan tanah di Pengadilan Negeri maupun PTUN.</p>
+        <p>Tim Narasumber Hukum bersama PT Seleco Swakarya Nusantara (Seleco Project) mendampingi klien secara menyeluruh mulai dari pengukuran ulang, konversi hak, pemecahan/penggabungan sertipikat, roya, hingga pembelaan hukum atas sengketa kepemilikan tanah di Pengadilan Negeri maupun PTUN.</p>
       `,
       image: 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=1200&q=80',
       image_url: 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=1200&q=80',
@@ -938,7 +939,7 @@ export const INITIAL_CMS_DB: CmsDatabase = {
     address: 'Jakarta Pusat, Indonesia',
     heroTitle: 'SENTRAL EDUKASI',
     heroHighlight: 'DAN SOLUSI',
-    heroSubtitle: 'Kami menyediakan layanan konsultasi dan pendampingan hukum, perizinan, perpajakan, serta legalitas usaha melalui pendekatan edukatif dan solutif. Konsultasikan kebutuhan hukum Anda bersama kami.',
+    heroSubtitle: 'Kami menyediakan layanan konsultasi dan pendampingan Hukum, Legalitas, Perizinan, Perpajakan, Pertanahan, Keimigrasian serta Pengembangan SDM melalui pendekatan edukatif dan solutif. Konsultasikan kebutuhan hukum Anda bersama kami.',
     heroVideoUrl: 'https://res.cloudinary.com/dysw7tjks/video/upload/v1756377208/Desain_tanpa_judul_oeaojq.mp4',
     ctaQuote: 'Keadilan dan Kepastian Hukum Adalah Hak Setiap Warga Negara,',
     ctaGold: 'Konsultasikan Masalah Hukum Anda Bersama Kami.'

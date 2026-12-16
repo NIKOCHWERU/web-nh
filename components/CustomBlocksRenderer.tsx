@@ -77,7 +77,7 @@ export function BlockRendererItem({ block, isPreview = false }: { block: PageBlo
               {items.map((stat: any, idx: number) => (
                 <div
                   key={idx}
-                  className={`p-6 rounded-xl border text-center transition-all ${
+                  className={`p-6 rounded-xl border text-center flex flex-col justify-center transition-all ${
                     isDark
                       ? 'bg-[#16161b] border-white/10 hover:border-gold/40'
                       : 'bg-white border-gray-200 shadow-sm hover:border-gold'
@@ -86,7 +86,7 @@ export function BlockRendererItem({ block, isPreview = false }: { block: PageBlo
                   <div className="text-3xl md:text-4xl font-extrabold text-gold mb-1.5 font-sans">
                     {stat.value}
                   </div>
-                  <div className={`text-xs md:text-sm font-semibold uppercase tracking-wider ${isDark ? 'text-gray-300' : 'text-gray-600'}`}>
+                  <div className={`text-[11px] md:text-xs font-semibold uppercase tracking-wider leading-snug ${isDark ? 'text-gray-300' : 'text-gray-600'}`}>
                     {stat.label}
                   </div>
                 </div>
@@ -202,7 +202,7 @@ export function BlockRendererItem({ block, isPreview = false }: { block: PageBlo
         "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=800&q=80",
         "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=800&q=80"
       ];
-      const defaultBadges = ["34 Cakupan Perkara", "411 Layanan Izin & Pajak", "6 Program Utama"];
+      const defaultBadges = ["34 Cakupan Perkara", "411 Layanan Terpadu", "6 Program Utama"];
       const items = Array.isArray(block.data?.items) ? block.data.items : [];
       return (
         <section className={`${bgClass} ${padClass}`}>
@@ -231,7 +231,7 @@ export function BlockRendererItem({ block, isPreview = false }: { block: PageBlo
                 return (
                   <div
                     key={idx}
-                    className="relative group overflow-hidden rounded-2xl shadow-lg border border-gray-200 h-[340px] flex flex-col justify-end text-left"
+                    className="relative group overflow-hidden rounded-2xl shadow-lg border border-gray-200 min-h-[360px] flex flex-col justify-end text-left"
                   >
                     {/* Real background image with dark gradient like live website */}
                     <div className="absolute inset-0">
@@ -249,11 +249,11 @@ export function BlockRendererItem({ block, isPreview = false }: { block: PageBlo
                       </span>
                     </div>
 
-                    <div className="relative z-10 p-6 flex flex-col justify-end text-white">
+                    <div className="relative z-10 p-6 pt-16 flex flex-col justify-end text-white">
                       <div className="w-10 h-10 rounded-xl bg-gold/20 text-gold flex items-center justify-center mb-3 border border-gold/30">
                         {idx % 3 === 0 ? <Scale size={20} /> : idx % 3 === 1 ? <FileText size={20} /> : <ShieldCheck size={20} />}
                       </div>
-                      <h3 className="text-lg md:text-xl font-bold mb-2 text-white font-sans">{item.title}</h3>
+                      <h3 className="text-base md:text-lg font-bold mb-2 text-white font-sans leading-snug">{item.title}</h3>
                       <p className="text-xs text-gray-300 leading-relaxed line-clamp-3 font-light mb-3">{item.desc}</p>
                       <div className="w-8 h-0.5 bg-gold"></div>
                     </div>
@@ -570,7 +570,7 @@ export function BlockRendererItem({ block, isPreview = false }: { block: PageBlo
         <section className={`${bgClass} ${padClass}`}>
           <div className="container mx-auto px-4 max-w-4xl">
             {/* Header Section */}
-            <div className="text-center max-w-3xl mx-auto mb-12 md:mb-16">
+            <div className="text-center max-w-4xl mx-auto mb-12 md:mb-16">
               {block.data?.badge && (
                 <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold/10 border border-gold/30 text-gold text-xs font-bold uppercase tracking-[0.2em] mb-4">
                   <span className="w-1.5 h-1.5 rounded-full bg-gold" />
@@ -578,9 +578,9 @@ export function BlockRendererItem({ block, isPreview = false }: { block: PageBlo
                   <span className="w-1.5 h-1.5 rounded-full bg-gold" />
                 </div>
               )}
-              <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-serif font-bold text-white tracking-wide uppercase mb-3">
-                <span className="block mb-1 sm:inline sm:mr-3">NILAI-NILAI UTAMA</span>
-                <span className="text-gold tracking-[0.2em] font-sans font-light whitespace-nowrap text-xl sm:text-3xl md:text-4xl">
+              <h2 className="flex flex-col sm:flex-row sm:items-center sm:justify-center sm:flex-nowrap gap-1.5 sm:gap-3 text-2xl sm:text-2xl md:text-3xl lg:text-4xl font-serif font-bold text-white tracking-wide uppercase mb-3">
+                <span className="whitespace-nowrap">NILAI-NILAI UTAMA</span>
+                <span className="text-gold tracking-[0.12em] md:tracking-[0.18em] font-sans font-light whitespace-nowrap text-xl sm:text-2xl md:text-3xl">
                   (R - I - C - C - I - E - P)
                 </span>
               </h2>

@@ -262,11 +262,11 @@ const AboutClient = () => {
                 <img
                   src="/logo-seleco.png"
                   alt={t('partners.sleco')}
-                  className="max-h-20 w-auto object-contain"
+                  className="max-h-16 w-auto object-contain"
                 />
               </div>
               <h3 className="text-base font-bold text-center text-white font-sans">{t('partners.sleco')}</h3>
-              <p className="text-gray-400 text-[10px] text-center mt-1.5 uppercase tracking-widest font-medium">Sustainable Solutions & Project Management</p>
+              <p className="text-gray-400 text-[10px] text-center mt-1.5 uppercase tracking-widest font-medium">{t('partners.sleco_sub')}</p>
             </motion.div>
 
             {/* MTI Talenstory Card */}

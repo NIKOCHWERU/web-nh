@@ -14,8 +14,8 @@ export const translations = {
             title_gold: "Kami",
             tagline: "Legal Certainty, Constructive Solutions, Empowering Your Legal Journey",
             description: [
-                "NARASUMBER HUKUM saat ini terdiri dari Narasumber Hukum yang bekerjasama dengan PT Sedana Legal Consultant (SELECO), SELECO Project dan PT Teira Dwan Indonesia (MTI-Talenstory). Dengan ini menjadikan kami sebuah kesatuan pelayanan dalam sektor Hukum, Izin, dan Legalitas disertai dengan Pengembangan dan Pelatihan Sumber Daya Manusia.",
-                "Kami mengaplikasikan pengetahuan, kemampuan, dan kreativitas yang maksimal untuk mencapai tujuan bersama dengan klien kami. Kami tersedia untuk memberikan layanan hukum, izin, legalitas, pengembangan dan pelatihan SDM yang efektif dan efisien secara tepat.",
+                "NARASUMBER HUKUM saat ini terdiri dari Narasumber Hukum yang bekerjasama dengan PT Seleco Swakarya Nusantara (Seleco Project), dan PT Teira Dwan Indonesia (MTI-Talenstory). Dengan ini menjadikan kami sebuah kesatuan pelayanan dalam sektor Hukum, Izin, dan Legalitas disertai dengan Pengembangan dan Pelatihan Sumber Daya Manusia.",
+                "Kami mengaplikasikan pengetahuan, kemampuan, dan kreativitas yang maksimal untuk mencapai tujuan bersama dengan klien kami. Kami tersedia untuk memberikan layanan Hukum, Legalitas, Perizinan, Perpajakan, Pertanahan, Keimigrasian, pengembangan dan pelatihan SDM yang efektif dan efisien secara tepat.",
                 "Pendirian NARASUMBER HUKUM dilatarbelakangi oleh pemahaman akan pentingnya kualitas pelayanan, dan komitmen terhadap kepuasan klien. Kami percaya bahwa dengan menyediakan layanan yang lengkap serta berkualitas tinggi adalah solusi yang tepat untuk memberikan berbagai kemudahan dan kelegaan bagi klien kami.",
                 "Kami yakin bahwa kolaborasi dalam tim kami menghasilkan kinerja maksimal dalam menangani dan menyelesaikan kebutuhan klien kami, karena tim kami berpengalaman dan terlatih serta terbiasa menghadapi berbagai perkara atau proyek dengan tingkat keahliannya yang tinggi."
             ],
@@ -52,7 +52,7 @@ export const translations = {
         },
         hero: {
             title: "Sentral Edukasi Dan Solusi",
-            subtitle: "Kami menyediakan layanan konsultasi dan pendampingan hukum, perizinan, perpajakan, serta legalitas usaha melalui pendekatan edukatif dan solutif. Konsultasikan kebutuhan hukum Anda bersama kami.",
+            subtitle: "Kami menyediakan layanan konsultasi dan pendampingan Hukum, Legalitas, Perizinan, Perpajakan, Pertanahan, Keimigrasian serta Pengembangan SDM melalui pendekatan edukatif dan solutif. Konsultasikan kebutuhan hukum Anda bersama kami.",
             cta_services: "Layanan Kami",
             cta_consult: "Konsultasi Sekarang",
             tagline: "Legal Certainty, Constructive Solutions, Empowering Your Legal Journey",
@@ -102,7 +102,8 @@ export const translations = {
         },
         partners: {
             title: "Partner Kami",
-            sleco: "SELECO Project",
+            sleco: "PT Seleco Swakarya Nusantara",
+            sleco_sub: "(Seleco Project)",
             narasumber: "Narasumber Hukum Law Firm",
             mti: "PT Teira Dwan Indonesia",
             mti_sub: "(MTI-Talenstory)"
@@ -206,7 +207,7 @@ export const translations = {
             no_results_desc: "Silakan coba kata kunci lain atau pilih kategori yang berbeda."
         },
         footer: {
-            desc: "Merupakan tempat berkumpulnya para Aktivis Handal di bidang Hukum, Perizinan, Legalitas, Pengembangan dan Pelatihan SDM yang telah terkoneksi dalam satu pintu untuk dapat melayani kebutuhan Klien kami di Seluruh Indonesia.",
+            desc: "Merupakan jaringan profesional yang terdiri atas para tenaga ahli dan praktisi berpengalaman di bidang Hukum, Legalitas, Perizinan, Perpajakan, Pertanahan, Keimigrasian serta pengembangan dan pelatihan sumber daya manusia (SDM). Seluruh bidang keahlian tersebut terintegrasi dalam satu kesatuan layanan untuk memberikan solusi profesional dan memenuhi berbagai kebutuhan klien di seluruh wilayah Indonesia.",
             services_title: "Layanan Kami",
             office_title: "Kantor Kami",
             contact_title: "Hubungi Kami",
@@ -232,8 +233,8 @@ export const translations = {
             title_gold: "Us",
             tagline: "Legal Certainty, Constructive Solutions, Empowering Your Legal Journey",
             description: [
-                "NARASUMBER HUKUM currently consists of Legal Sources working with PT Sedana Legal Consultant (SELECO), SELECO Project and PT Teira Dwan Indonesia (MTI-Talenstory). This makes us a service unit in the Legal, Permit, and Legality sectors accompanied by Human Resource Development and Training.",
-                "We apply maximum knowledge, ability, and creativity to achieve common goals with our clients. We are available to provide appropriate legal services, permits, legality, HR development and training that are effective and efficient.",
+                "NARASUMBER HUKUM currently consists of Narasumber Hukum working in collaboration with PT Seleco Swakarya Nusantara (Seleco Project) and PT Teira Dwan Indonesia (MTI-Talenstory). This makes us an integrated service unit in the Legal, Permit, and Legality sectors accompanied by Human Resource Development and Training.",
+                "We apply maximum knowledge, ability, and creativity to achieve common goals with our clients. We are available to provide Law, Legality, Licensing, Taxation, Land Affairs, Immigration, and HR development and training services that are effective, efficient, and precise.",
                 "The establishment of NARASUMBER HUKUM was motivated by an understanding of the importance of service quality and commitment to client satisfaction. We believe that providing complete and high-quality services is the right solution to provide various conveniences and relief for our clients.",
                 "We are confident that collaboration in our team produces maximum performance in handling and completing our clients' needs, because our team is experienced and trained and used to facing various cases or projects with high levels of expertise."
             ],
@@ -270,7 +271,7 @@ export const translations = {
         },
         hero: {
             title: "Education and Solution Center",
-            subtitle: "We provide legal consultation and assistance, licensing, taxation, and business legality through an educational and solutions-oriented approach. Consult your legal needs with us.",
+            subtitle: "We provide consultation and assistance in Law, Legality, Licensing, Taxation, Land Affairs, Immigration, and HR Development through an educational and solutions-oriented approach. Consult your legal needs with us.",
             cta_services: "Our Services",
             cta_consult: "Consult Now",
             tagline: "Legal Certainty, Constructive Solutions, Empowering Your Legal Journey",
@@ -320,7 +321,8 @@ export const translations = {
         },
         partners: {
             title: "Our Partners",
-            sleco: "SELECO Project",
+            sleco: "PT Seleco Swakarya Nusantara",
+            sleco_sub: "(Seleco Project)",
             narasumber: "Narasumber Hukum Law Firm",
             mti: "PT Teira Dwan Indonesia",
             mti_sub: "(MTI-Talenstory)"
@@ -424,7 +426,7 @@ export const translations = {
             no_results_desc: "Please try another keyword or select a different category."
         },
         footer: {
-            desc: "Is a gathering place for reliable activists in the field of Law, Permits, Legality, HR Development and Training who have been connected in one door to be able to serve the needs of our clients throughout Indonesia.",
+            desc: "A professional network composed of experienced experts and practitioners in the fields of Law, Legality, Licensing, Taxation, Land Affairs, Immigration, and Human Resource (HR) development and training. All areas of expertise are integrated into a unified service to deliver professional solutions and meet diverse client needs throughout Indonesia.",
             services_title: "Our Services",
             office_title: "Our Office",
             contact_title: "Contact Us",
