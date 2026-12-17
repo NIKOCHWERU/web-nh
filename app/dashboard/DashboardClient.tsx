@@ -46,7 +46,10 @@ import {
   List,
   AlertCircle,
   GripVertical,
-  Share2
+  Share2,
+  FileSpreadsheet,
+  Download,
+  Undo2
 } from 'lucide-react';
 import {
   CmsDatabase,
@@ -61,6 +64,7 @@ import {
 } from '@/lib/cmsTypes';
 import { BlockRendererItem } from '@/components/CustomBlocksRenderer';
 import LinkTreeManager from '@/components/dashboard/LinkTreeManager';
+import ArticleImportModal from '@/components/dashboard/ArticleImportModal';
 
 type ActiveTab = 'overview' | 'articles' | 'messages' | 'builder' | 'users' | 'settings' | 'linktree';
 
@@ -246,6 +250,9 @@ export default function DashboardClient() {
   const [editingArticle, setEditingArticle] = useState<Partial<CmsArticle> | null>(null);
   const [articleBlocks, setArticleBlocks] = useState<ArticleVisualBlock[]>([]);
   const [articleEditorTab, setArticleEditorTab] = useState<'visual' | 'preview'>('visual');
+  const [showImportModal, setShowImportModal] = useState(false);
+  const [canUndoImport, setCanUndoImport] = useState<{ canUndo: boolean; importedCount?: number }>({ canUndo: false });
+  const [isUndoingImport, setIsUndoingImport] = useState(false);
 
   // --- MESSAGES MODULE STATE ---
   const [messageSearch, setMessageSearch] = useState('');
@@ -278,7 +285,44 @@ export default function DashboardClient() {
       }
     }
     fetchCmsData();
+    checkUndoImportStatus();
   }, []);
+
+  const checkUndoImportStatus = async () => {
+    try {
+      const res = await fetch('/api/articles/import/undo', { cache: 'no-store' });
+      if (res.ok) {
+        const data = await res.json();
+        setCanUndoImport({ canUndo: Boolean(data.canUndo), importedCount: data.importedCount });
+      }
+    } catch {
+      // ignore
+    }
+  };
+
+  const handleUndoLastImport = async () => {
+    if (!confirm('Batalkan hasil import terakhir dan kembalikan daftar artikel seperti sebelumnya?')) return;
+    setIsUndoingImport(true);
+    try {
+      const res = await fetch('/api/articles/import/undo', { method: 'POST' });
+      const data = await res.json();
+      if (res.ok && data.success) {
+        showToast(data.message || 'Import terakhir berhasil dibatalkan (Undo)!', 'success');
+        await fetchCmsData();
+        await checkUndoImportStatus();
+      } else {
+        showToast(data.error || 'Gagal membatalkan import.', 'error');
+      }
+    } catch {
+      showToast('Terjadi kesalahan jaringan saat Undo import.', 'error');
+    } finally {
+      setIsUndoingImport(false);
+    }
+  };
+
+  const handleExportArticlesExcel = () => {
+    window.location.href = '/api/articles/excel?mode=export';
+  };
 
   const fetchCmsData = async () => {
     setLoadingDb(true);
@@ -2100,13 +2144,47 @@ export default function DashboardClient() {
                         <option value="draft">Draft</option>
                       </select>
                     </div>
-                    <button
-                      type="button"
-                      onClick={openNewArticle}
-                      className="px-5 py-2.5 rounded-xl bg-gold text-navy hover:bg-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-md cursor-pointer"
-                    >
-                      <Plus size={16} /> Tulis Artikel Baru
-                    </button>
+                    <div className="flex flex-wrap items-center gap-2">
+                      {canUndoImport.canUndo && (
+                        <button
+                          type="button"
+                          onClick={handleUndoLastImport}
+                          disabled={isUndoingImport}
+                          className="px-3.5 py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 cursor-pointer transition-colors disabled:opacity-50"
+                          title="Batalkan hasil import artikel terakhir"
+                        >
+                          <Undo2 size={15} />
+                          <span>
+                            {isUndoingImport
+                              ? 'Memulihkan...'
+                              : `Undo Import${canUndoImport.importedCount ? ` (${canUndoImport.importedCount})` : ''}`}
+                          </span>
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        onClick={handleExportArticlesExcel}
+                        className="px-3.5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-gray-200 font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+                      >
+                        <Download size={15} className="text-emerald-400" />
+                        <span>Export Excel</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setShowImportModal(true)}
+                        className="px-4 py-2.5 rounded-xl bg-gold/15 hover:bg-gold/25 border border-gold/40 text-gold font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+                      >
+                        <FileSpreadsheet size={15} />
+                        <span>Import Artikel</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={openNewArticle}
+                        className="px-5 py-2.5 rounded-xl bg-gold text-navy hover:bg-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-md cursor-pointer transition-colors"
+                      >
+                        <Plus size={16} /> Tulis Artikel Baru
+                      </button>
+                    </div>
                   </div>
 
                   {/* Articles Table */}
@@ -4211,6 +4289,17 @@ export default function DashboardClient() {
           )}
         </main>
       </div>
+
+      {/* Article Import Modal (Excel / Copy-Paste / Google Docs) */}
+      <ArticleImportModal
+        open={showImportModal}
+        onClose={() => setShowImportModal(false)}
+        onImportSuccess={async () => {
+          await fetchCmsData();
+          await checkUndoImportStatus();
+        }}
+        showToast={showToast}
+      />
     </div>
   );
 }

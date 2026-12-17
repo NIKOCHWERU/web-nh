@@ -67,7 +67,7 @@ const ArticleDetailClient = ({ article }: { article: any }) => {
       return 'https://via.placeholder.com/1200x675?text=Invalid+Image';
     }
 
-    if (path.startsWith('http') || path.startsWith('data:')) return path;
+    if (path.startsWith('http') || path.startsWith('data:') || path.startsWith('/uploads/') || path.startsWith('/logo')) return path;
     const cleanPath = path.startsWith('/') ? path.slice(1) : path;
     if (cleanPath.startsWith('storage/')) {
         return `${process.env.NEXT_PUBLIC_API_URL || ''}/${cleanPath}`;

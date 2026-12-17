@@ -37,6 +37,8 @@ export interface CmsArticle {
   };
   status: 'published' | 'draft';
   featured: boolean;
+  tags?: string[];
+  read_time?: string;
   published_at: string;
   updated_at: string;
 }
@@ -46,6 +48,7 @@ export interface ArticleVisualBlock {
   type: 'heading' | 'paragraph' | 'quote' | 'list' | 'image' | 'callout';
   text?: string;
   items?: string[];
+  listType?: 'bullet' | 'ordered';
   imageUrl?: string;
   caption?: string;
   quoteAuthor?: string;
@@ -88,7 +91,12 @@ export function htmlToArticleBlocks(html: string): ArticleVisualBlock[] {
         const itemText = liMatch[1].replace(/<[^>]*>/g, '').trim();
         if (itemText) items.push(itemText);
       }
-      blocks.push({ id, type: 'list', items: items.length > 0 ? items : [''] });
+      blocks.push({
+        id,
+        type: 'list',
+        listType: tagName === 'ol' ? 'ordered' : 'bullet',
+        items: items.length > 0 ? items : ['']
+      });
     } else if (tagName === 'figure') {
       const srcMatch = /src=["']([^"']+)["']/i.exec(inner);
       const capMatch = /<figcaption[^>]*>([\s\S]*?)<\/figcaption>/i.exec(inner);
@@ -179,7 +187,8 @@ export function articleBlocksToHtml(blocks: ArticleVisualBlock[]): string {
           const items = (b.items || []).map((i) => i.trim()).filter(Boolean);
           if (items.length === 0) return '';
           const lis = items.map((item) => `  <li>${item}</li>`).join('\n');
-          return `<ul>\n${lis}\n</ul>`;
+          const tag = b.listType === 'ordered' ? 'ol' : 'ul';
+          return `<${tag}>\n${lis}\n</${tag}>`;
         }
         case 'image': {
           if (!b.imageUrl?.trim()) return '';
