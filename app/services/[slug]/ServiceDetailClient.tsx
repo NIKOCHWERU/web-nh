@@ -423,7 +423,7 @@ const ServiceDetailClient = ({ slug }: { slug: string }) => {
                     transition={{ duration: 0.6 }}
                     className="max-w-5xl mx-auto"
                 >
-                    <div className="bg-navy text-white rounded-2xl p-8 md:p-12 shadow-xl border border-gray-100 text-center">
+                    <div className="bg-navy text-white rounded-2xl p-8 md:p-12 shadow-xl border border-gold/30 text-center">
                         <div className="w-16 h-16 bg-gold/10 backdrop-blur-md rounded-2xl flex items-center justify-center text-gold mb-5 border border-gold/20 mx-auto">
                             <Phone size={28} />
                         </div>

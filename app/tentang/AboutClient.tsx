@@ -109,11 +109,16 @@ const AboutClient = () => {
             >
               {(t('about_page.description') as any).map((p: string, i: number) => (
                 <p key={i} className="text-gray-700 leading-relaxed mb-5 last:mb-0 text-justify">
-                  {p.includes('NARASUMBER HUKUM') ? (
-                    <>
-                      <strong className="text-navy">NARASUMBER HUKUM</strong> {p.replace('NARASUMBER HUKUM', '')}
-                    </>
-                  ) : p}
+                  {p.includes('NARASUMBER HUKUM')
+                    ? p.split('NARASUMBER HUKUM').map((part, idx, arr) => (
+                        <React.Fragment key={idx}>
+                          {part}
+                          {idx < arr.length - 1 && (
+                            <strong className="text-navy">NARASUMBER HUKUM</strong>
+                          )}
+                        </React.Fragment>
+                      ))
+                    : p}
                 </p>
               ))}
             </motion.div>
@@ -235,18 +240,18 @@ const AboutClient = () => {
             whileInView="visible"
             viewport={{ once: true }}
             variants={staggerContainer}
-            className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto"
+            className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto items-stretch"
           >
             {/* Narasumber Hukum Logo */}
             <motion.div
               variants={fadeInUp}
-              className="bg-white/5 p-6 rounded-xl border border-white/15 hover:border-gold/50 transition-all duration-300 group flex flex-col items-center"
+              className="bg-white/5 p-6 rounded-2xl border border-white/15 hover:border-gold/50 transition-all duration-300 group flex flex-col items-center h-full"
             >
-              <div className="bg-white rounded-lg p-4 mb-5 flex items-center justify-center h-28 w-full border border-gray-100">
+              <div className="bg-white rounded-xl p-5 mb-5 flex items-center justify-center h-28 w-full border border-gray-100">
                 <img
                   src="/logo-narasumber-hukum.png"
                   alt={t('partners.narasumber')}
-                  className="max-h-20 w-auto object-contain"
+                  className="max-h-16 w-auto object-contain"
                 />
               </div>
               <h3 className="text-base font-bold text-center text-white font-sans">{t('partners.narasumber')}</h3>
@@ -256,9 +261,9 @@ const AboutClient = () => {
             {/* SELECO Project Card */}
             <motion.div
               variants={fadeInUp}
-              className="bg-white/5 p-6 rounded-xl border border-white/15 hover:border-gold/50 transition-all duration-300 group flex flex-col items-center"
+              className="bg-white/5 p-6 rounded-2xl border border-white/15 hover:border-gold/50 transition-all duration-300 group flex flex-col items-center h-full"
             >
-              <div className="bg-white rounded-lg p-4 mb-5 flex items-center justify-center h-28 w-full border border-gray-100">
+              <div className="bg-white rounded-xl p-5 mb-5 flex items-center justify-center h-28 w-full border border-gray-100">
                 <img
                   src="/logo-seleco.png"
                   alt={t('partners.sleco')}
@@ -272,13 +277,13 @@ const AboutClient = () => {
             {/* MTI Talenstory Card */}
             <motion.div
               variants={fadeInUp}
-              className="bg-white/5 p-6 rounded-xl border border-white/15 hover:border-gold/50 transition-all duration-300 group flex flex-col items-center"
+              className="bg-white/5 p-6 rounded-2xl border border-white/15 hover:border-gold/50 transition-all duration-300 group flex flex-col items-center h-full"
             >
-              <div className="bg-white rounded-lg p-4 mb-5 flex items-center justify-center h-28 w-full border border-gray-100">
+              <div className="bg-white rounded-xl p-5 mb-5 flex items-center justify-center h-28 w-full border border-gray-100">
                 <img
                   src="/logo-mti-talenstory.jpg"
                   alt={t('partners.mti')}
-                  className="max-h-16 w-auto object-contain"
+                  className="max-h-14 w-auto object-contain"
                 />
               </div>
               <h3 className="text-base font-bold text-center text-white font-sans">{t('partners.mti')}</h3>
@@ -288,7 +293,7 @@ const AboutClient = () => {
         </div>
       </section>
 
-      <CustomBlocksRenderer page="tentang" />
+      <CustomBlocksRenderer page="tentang" excludeIds={['blk-tentang-story', 'blk-tentang-vision']} />
     </div>
   );
 };

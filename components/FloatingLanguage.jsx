@@ -22,14 +22,14 @@ const FloatingLanguage = () => {
     return (
         <button
             onClick={toggleLanguage}
-            className="fixed bottom-6 left-6 bg-navy text-white p-4 rounded-full shadow-lg hover:bg-gold hover:text-navy transition duration-300 transform hover:scale-110 z-50 flex items-center justify-center gap-2 group border border-white/10"
+            className="fixed bottom-5 left-5 bg-navy/95 backdrop-blur-md text-white px-4 h-12 rounded-full shadow-xl hover:bg-gold hover:text-navy transition duration-300 transform hover:scale-105 z-50 flex items-center justify-center gap-2 group border border-gold/30 cursor-pointer"
             aria-label="Switch Language"
         >
-            <Globe size={24} className="group-hover:rotate-12 transition-transform duration-300" />
-            <span className="font-bold text-sm tracking-widest uppercase">
+            <Globe size={18} className="text-gold group-hover:text-navy group-hover:rotate-12 transition-all duration-300" />
+            <span className="font-bold text-xs tracking-widest uppercase">
                 {locale === 'id' ? 'ID' : 'EN'}
             </span>
-            <span className="hidden group-hover:block whitespace-nowrap font-bold text-xs ml-1">
+            <span className="hidden group-hover:block whitespace-nowrap font-bold text-xs ml-0.5">
                 {locale === 'id' ? 'Ganti Bahasa' : 'Switch Language'}
             </span>
         </button>

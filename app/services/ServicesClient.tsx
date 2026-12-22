@@ -136,7 +136,7 @@ const ServicesInner = () => {
         <div className="pt-20 bg-navy min-h-screen">
             {/* HEADER SERVICES */}
             <section className="bg-navy text-white py-14 md:py-20 border-b border-white/10 relative overflow-hidden">
-                <div className="container mx-auto px-4 max-w-7xl relative z-10">
+                <div className="container mx-auto px-4 max-w-6xl relative z-10">
                     <div className="flex items-center gap-2 text-xs text-gray-400 mb-4">
                         <Link href="/" className="hover:text-gold transition-colors">
                             {locale === 'en' ? 'Home' : 'Beranda'}
@@ -214,7 +214,7 @@ const ServicesInner = () => {
 
             {/* 3 MAIN PILLAR CARDS */}
             <section className="py-14 bg-white border-b border-gray-200">
-                <div className="container mx-auto px-4 max-w-7xl">
+                <div className="container mx-auto px-4 max-w-6xl">
                     <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
                         <div>
                             <h2 className="text-2xl md:text-3xl font-bold text-navy uppercase tracking-wider">
@@ -289,7 +289,7 @@ const ServicesInner = () => {
 
             {/* INTERACTIVE SERVICE DIRECTORY (LIKE SELECO WEB) */}
             <section id="direktori" ref={directorySectionRef} className="py-14 bg-[#0d0d10] text-white scroll-mt-20">
-                <div className="container mx-auto px-4 max-w-7xl">
+                <div className="container mx-auto px-4 max-w-6xl">
                     <div className="flex flex-col xl:flex-row gap-8">
 
                         {/* === LEFT SIDEBAR: Category Filter === */}
@@ -599,7 +599,7 @@ const ServicesInner = () => {
                 </div>
             </section>
 
-            <CustomBlocksRenderer page="services" />
+            <CustomBlocksRenderer page="services" excludeIds={['blk-services-intro', 'blk-services-catalog']} />
         </div>
     );
 };

@@ -96,7 +96,7 @@ const HomeClient = () => {
             </div>
           </div>
 
-          <div className="max-w-5xl mx-auto">
+          <div className="max-w-6xl mx-auto">
             <div className="grid md:grid-cols-3 gap-6 mb-12">
               {[
                 {

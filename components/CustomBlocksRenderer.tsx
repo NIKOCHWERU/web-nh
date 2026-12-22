@@ -5,6 +5,8 @@ import {
   ArrowRight,
   CheckCircle,
   Phone,
+  Mail,
+  MapPin,
   Scale,
   FileText,
   ShieldCheck,
@@ -103,7 +105,7 @@ export function BlockRendererItem({ block, isPreview = false }: { block: PageBlo
         <section
           id="home"
           className={`relative overflow-hidden ${
-            isPreview ? 'py-16 min-h-[380px] md:min-h-[460px]' : 'h-screen'
+            isPreview ? 'py-16 min-h-[380px] md:min-h-[460px]' : 'min-h-[620px] lg:h-screen lg:max-h-[920px] py-24'
           } flex items-center bg-gradient-to-br from-[#0a0a0b] via-[#161618] to-[#0a0a0b] text-white`}
         >
           {/* Background Video with Dark Overlay (Matches actual site) */}
@@ -125,7 +127,7 @@ export function BlockRendererItem({ block, isPreview = false }: { block: PageBlo
             <div className="absolute inset-0 bg-black/75"></div>
           </div>
 
-          <div className={`container mx-auto px-4 max-w-5xl relative z-10 ${alignClass} ${!isPreview ? 'pt-10' : ''}`}>
+          <div className={`container mx-auto px-4 max-w-6xl relative z-10 ${alignClass} ${!isPreview ? 'pt-10' : ''}`}>
             {block.data?.badge && (
               <span className="inline-block px-3 py-1 rounded-full bg-gold/20 border border-gold/40 text-gold text-xs font-bold uppercase tracking-widest mb-4">
                 {block.data.badge}
@@ -329,14 +331,16 @@ export function BlockRendererItem({ block, isPreview = false }: { block: PageBlo
               {items.map((faq: any, i: number) => (
                 <div
                   key={i}
-                  className={`rounded-xl border px-5 py-4 ${
-                    isDark ? 'bg-[#16161b] border-white/10' : 'bg-white border-gray-200'
+                  className={`rounded-xl border px-5 py-4 transition-colors ${
+                    isDark
+                      ? openFaqIdx === i ? 'bg-[#16161b] border-gold/50' : 'bg-[#16161b] border-white/10'
+                      : openFaqIdx === i ? 'bg-white border-gold/60 shadow-sm' : 'bg-white border-gray-200'
                   }`}
                 >
                   <button
                     type="button"
                     onClick={() => setOpenFaqIdx(openFaqIdx === i ? null : i)}
-                    className="w-full flex items-center justify-between text-left font-bold text-sm md:text-base gap-4"
+                    className="w-full flex items-center justify-between text-left font-bold text-sm md:text-base gap-4 cursor-pointer"
                   >
                     <span>{faq.q}</span>
                     {openFaqIdx === i ? <ChevronUp size={18} className="text-gold shrink-0" /> : <ChevronDown size={18} className="text-gray-400 shrink-0" />}
@@ -710,25 +714,66 @@ export function BlockRendererItem({ block, isPreview = false }: { block: PageBlo
 
     case 'contact_form_section': {
       return (
-        <section className={`${bgClass} ${padClass}`}>
-          <div className="container mx-auto px-4 max-w-5xl">
+        <section className={`${bgClass} py-10 md:py-14 border-t ${isDark ? 'border-white/10' : 'border-gray-200'}`}>
+          <div className="container mx-auto px-4 max-w-6xl">
             <div className="text-center mb-8">
-              <h2 className="text-2xl md:text-4xl font-bold text-navy mb-2 uppercase">{block.data?.title || 'Hubungi Kami'}</h2>
-              <p className="text-xs md:text-sm text-gray-500">{block.data?.subtitle}</p>
+              <h2 className={`text-2xl md:text-3xl font-bold mb-3 uppercase tracking-wide ${isDark ? 'text-white' : 'text-navy'}`}>
+                {block.data?.title || 'Hubungi Kami'}
+              </h2>
+              <div className="w-16 h-1 bg-gold mx-auto mb-3"></div>
+              {block.data?.subtitle && (
+                <p className={`text-sm max-w-2xl mx-auto ${isDark ? 'text-gray-300' : 'text-gray-600'}`}>
+                  {block.data.subtitle}
+                </p>
+              )}
             </div>
-            <div className="grid md:grid-cols-3 gap-4 mb-6">
-              <div className="p-4 rounded-xl bg-white border border-gray-200 text-center">
-                <div className="text-[11px] font-bold text-gray-400 uppercase">WhatsApp</div>
-                <div className="text-xs font-bold text-navy">{block.data?.whatsapp}</div>
-              </div>
-              <div className="p-4 rounded-xl bg-white border border-gray-200 text-center">
-                <div className="text-[11px] font-bold text-gray-400 uppercase">Email</div>
-                <div className="text-xs font-bold text-navy">{block.data?.email}</div>
-              </div>
-              <div className="p-4 rounded-xl bg-white border border-gray-200 text-center">
-                <div className="text-[11px] font-bold text-gray-400 uppercase">Alamat</div>
-                <div className="text-xs font-bold text-navy">{block.data?.address}</div>
-              </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+              <a
+                href={`https://wa.me/${String(block.data?.whatsapp || '6282211020022').replace(/\D/g, '')}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`p-6 rounded-xl border flex flex-col items-center justify-center text-center group transition-all duration-300 ${
+                  isDark
+                    ? 'bg-[#16161b] border-white/10 hover:border-gold/50'
+                    : 'bg-white border-gray-200 shadow-sm hover:border-gold'
+                }`}
+              >
+                <div className="w-11 h-11 rounded-xl bg-navy text-gold flex items-center justify-center mb-3 group-hover:bg-gold group-hover:text-navy transition-colors">
+                  <Phone size={20} />
+                </div>
+                <div className="text-[11px] font-bold text-gray-400 uppercase tracking-widest mb-1">WhatsApp</div>
+                <div className={`text-sm font-bold ${isDark ? 'text-white' : 'text-navy'}`}>{block.data?.whatsapp}</div>
+              </a>
+              <a
+                href={`mailto:${block.data?.email || 'hello@narasumberhukum.com'}`}
+                className={`p-6 rounded-xl border flex flex-col items-center justify-center text-center group transition-all duration-300 ${
+                  isDark
+                    ? 'bg-[#16161b] border-white/10 hover:border-gold/50'
+                    : 'bg-white border-gray-200 shadow-sm hover:border-gold'
+                }`}
+              >
+                <div className="w-11 h-11 rounded-xl bg-navy text-gold flex items-center justify-center mb-3 group-hover:bg-gold group-hover:text-navy transition-colors">
+                  <Mail size={20} />
+                </div>
+                <div className="text-[11px] font-bold text-gray-400 uppercase tracking-widest mb-1">Email</div>
+                <div className={`text-sm font-bold break-all ${isDark ? 'text-white' : 'text-navy'}`}>{block.data?.email}</div>
+              </a>
+              <a
+                href="https://maps.app.goo.gl/Z77ydQisZAQ6d1aQ9"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`p-6 rounded-xl border flex flex-col items-center justify-center text-center group transition-all duration-300 ${
+                  isDark
+                    ? 'bg-[#16161b] border-white/10 hover:border-gold/50'
+                    : 'bg-white border-gray-200 shadow-sm hover:border-gold'
+                }`}
+              >
+                <div className="w-11 h-11 rounded-xl bg-navy text-gold flex items-center justify-center mb-3 group-hover:bg-gold group-hover:text-navy transition-colors">
+                  <MapPin size={20} />
+                </div>
+                <div className="text-[11px] font-bold text-gray-400 uppercase tracking-widest mb-1">Alamat</div>
+                <div className={`text-sm font-bold ${isDark ? 'text-white' : 'text-navy'}`}>{block.data?.address}</div>
+              </a>
             </div>
           </div>
         </section>
@@ -740,9 +785,16 @@ export function BlockRendererItem({ block, isPreview = false }: { block: PageBlo
   }
 }
 
-export default function CustomBlocksRenderer({ page }: { page: 'home' | 'tentang' | 'services' | 'kontak' }) {
+export default function CustomBlocksRenderer({
+  page,
+  excludeIds = []
+}: {
+  page: 'home' | 'tentang' | 'services' | 'kontak';
+  excludeIds?: string[];
+}) {
+  const excludedSet = new Set(excludeIds);
   const [blocks, setBlocks] = useState<PageBlock[]>(() =>
-    DEFAULT_PRESET_BLOCKS.filter((b) => b.page === page && b.visible).sort((a, b) => {
+    DEFAULT_PRESET_BLOCKS.filter((b) => b.page === page && b.visible && !excludedSet.has(b.id)).sort((a, b) => {
       if (a.id === 'blk-home-hero' && b.id === 'blk-home-stats') return -1;
       if (a.id === 'blk-home-stats' && b.id === 'blk-home-hero') return 1;
       return a.order - b.order;
@@ -750,20 +802,19 @@ export default function CustomBlocksRenderer({ page }: { page: 'home' | 'tentang
   );
 
   useEffect(() => {
+    const excluded = new Set(excludeIds);
     fetch('/api/cms', { cache: 'no-store' })
       .then((r) => (r.ok ? r.json() : null))
       .then((data) => {
         if (data && Array.isArray(data.blocks)) {
           const filtered = data.blocks
-            .filter((b: PageBlock) => b.page === page && b.visible)
+            .filter((b: PageBlock) => b.page === page && b.visible && !excluded.has(b.id))
             .sort((a: PageBlock, b: PageBlock) => {
               if (a.id === 'blk-home-hero' && b.id === 'blk-home-stats') return -1;
               if (a.id === 'blk-home-stats' && b.id === 'blk-home-hero') return 1;
               return a.order - b.order;
             });
-          if (filtered.length > 0) {
-            setBlocks(filtered);
-          }
+          setBlocks(filtered);
         }
       })
       .catch(() => {});

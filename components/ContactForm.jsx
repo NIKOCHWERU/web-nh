@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Send, CheckCircle, AlertCircle, Loader2 } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 
-const ContactForm = () => {
+const ContactForm = ({ embedded = false }) => {
   const { t } = useLanguage();
   const [status, setStatus] = useState('idle'); // idle, sending, success, error
   const [loadedAt] = useState(() => Date.now());
@@ -79,7 +79,13 @@ const ContactForm = () => {
   };
 
   return (
-    <div className="bg-white p-6 md:p-8 rounded-xl shadow-md border border-gray-200 relative overflow-hidden">
+    <div
+      className={
+        embedded
+          ? "relative overflow-hidden"
+          : "bg-white p-6 md:p-8 rounded-xl shadow-md border border-gray-200 relative overflow-hidden"
+      }
+    >
       <AnimatePresence mode="wait">
         {status === 'success' ? (
           <motion.div

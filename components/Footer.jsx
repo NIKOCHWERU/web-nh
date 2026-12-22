@@ -18,9 +18,9 @@ const Footer = () => {
   if (isHidden) return null;
 
   return (
-    <footer className="bg-navy text-white pt-16 border-t border-white/5">
-      <div className="container mx-auto px-4">
-        <div className="grid md:grid-cols-[1.5fr_1fr_1fr_1fr] gap-8 mb-12">
+    <footer className="bg-navy text-white pt-16 border-t border-white/10">
+      <div className="container mx-auto px-4 max-w-6xl">
+        <div className="grid md:grid-cols-[1.5fr_1fr_1.1fr_0.9fr] gap-10 mb-12">
           {/* Brand Check */}
           <div className="flex flex-col">
             <div className="flex items-center gap-4 mb-8">
@@ -121,7 +121,7 @@ const Footer = () => {
           </div>
         </div>
 
-        <div className="border-t border-gray-800 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="border-t border-white/10 py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-[10px] text-gray-500 uppercase tracking-widest">
             &copy; {new Date().getFullYear()} Narasumber Hukum. {t('footer.rights')}
           </p>
