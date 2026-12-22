@@ -205,7 +205,7 @@ const ArticlesClient = () => {
 
         {/* Newspaper Section / Category Strip */}
         <div className="bg-[#121216] border-t border-white/10">
-          <div className="container mx-auto px-4 max-w-6xl flex items-center gap-1.5 overflow-x-auto py-2.5 text-xs">
+          <div className="container mx-auto px-4 max-w-6xl flex items-center lg:flex-wrap gap-1.5 overflow-x-auto no-scrollbar py-2.5 text-xs">
             <button
               type="button"
               onClick={() => setSelectedCategory('all')}

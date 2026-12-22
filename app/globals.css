@@ -140,3 +140,12 @@ body {
 .prose figure {
   margin: 1.5rem 0;
 }
+
+/* Hide scrollbars cleanly on horizontal category strips */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
