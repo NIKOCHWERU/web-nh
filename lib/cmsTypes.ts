@@ -49,6 +49,7 @@ export interface ArticleVisualBlock {
   text?: string;
   items?: string[];
   listType?: 'bullet' | 'ordered';
+  start?: number;
   imageUrl?: string;
   caption?: string;
   quoteAuthor?: string;
@@ -91,10 +92,13 @@ export function htmlToArticleBlocks(html: string): ArticleVisualBlock[] {
         const itemText = liMatch[1].replace(/<[^>]*>/g, '').trim();
         if (itemText) items.push(itemText);
       }
+      const startMatch = tagName === 'ol' ? /\bstart=["']?(\d+)["']?/i.exec(attrs) : null;
+      const startNum = startMatch ? parseInt(startMatch[1], 10) : undefined;
       blocks.push({
         id,
         type: 'list',
         listType: tagName === 'ol' ? 'ordered' : 'bullet',
+        ...(startNum && startNum > 0 ? { start: startNum } : {}),
         items: items.length > 0 ? items : ['']
       });
     } else if (tagName === 'figure') {
@@ -187,8 +191,11 @@ export function articleBlocksToHtml(blocks: ArticleVisualBlock[]): string {
           const items = (b.items || []).map((i) => i.trim()).filter(Boolean);
           if (items.length === 0) return '';
           const lis = items.map((item) => `  <li>${item}</li>`).join('\n');
-          const tag = b.listType === 'ordered' ? 'ol' : 'ul';
-          return `<${tag}>\n${lis}\n</${tag}>`;
+          if (b.listType === 'ordered') {
+            const startAttr = typeof b.start === 'number' && b.start > 1 ? ` start="${b.start}"` : '';
+            return `<ol${startAttr}>\n${lis}\n</ol>`;
+          }
+          return `<ul>\n${lis}\n</ul>`;
         }
         case 'image': {
           if (!b.imageUrl?.trim()) return '';

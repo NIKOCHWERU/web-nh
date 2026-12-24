@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Nunito_Sans } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -6,6 +7,15 @@ import FloatingWA from "@/components/FloatingWA";
 import ScrollToTop from "@/components/ScrollToTop";
 import FloatingLanguage from "@/components/FloatingLanguage";
 import { LanguageProvider } from "@/context/LanguageContext";
+
+const nunitoSans = Nunito_Sans({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700", "800", "900"],
+  style: ["normal", "italic"],
+  display: "swap",
+  adjustFontFallback: false,
+  variable: "--font-nunito-sans",
+});
 
 export const metadata: Metadata = {
   // ... existing metadata ...
@@ -57,8 +67,8 @@ export default function RootLayout({
 }>) {
   return (
     <LanguageProvider>
-      <html lang="id" className="scroll-smooth">
-        <body className="antialiased font-sans">
+      <html lang="id" className={`${nunitoSans.variable} scroll-smooth`}>
+        <body className={`${nunitoSans.className} antialiased font-sans`}>
           <script
             type="application/ld+json"
             dangerouslySetInnerHTML={{

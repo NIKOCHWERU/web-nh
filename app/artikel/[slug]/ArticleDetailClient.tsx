@@ -87,10 +87,39 @@ const ArticleDetailClient = ({ article }: { article: any }) => {
 
   const processContent = (content: string) => {
     if (!content) return '';
-    return content.replace(
+    let html = content.replace(
       /src="(\/?)storage\/([^"]+)"/g,
       (_match, _slash, path) => `src="${process.env.NEXT_PUBLIC_API_URL || ''}/storage/${path}"`
     );
+
+    // Preserve ordered list (<ol>) numbering across intervening paragraphs until the next heading/hr
+    let orderedCounter = 0;
+    html = html.replace(
+      /<(h[1-6]|hr)\b[^>]*>|<ol\b([^>]*)>([\s\S]*?)<\/ol>/gi,
+      (fullMatch, resetTag, olAttrs, olInner) => {
+        if (resetTag) {
+          orderedCounter = 0;
+          return fullMatch;
+        }
+        const liCount = (String(olInner || '').match(/<li\b/gi) || []).length;
+        const attrsStr = String(olAttrs || '');
+        const existingStartMatch = /\bstart=["']?(\d+)["']?/i.exec(attrsStr);
+        let resolvedStart: number;
+        if (existingStartMatch) {
+          resolvedStart = parseInt(existingStartMatch[1], 10);
+          orderedCounter = resolvedStart + liCount - 1;
+          return fullMatch;
+        }
+        resolvedStart = orderedCounter + 1;
+        orderedCounter = resolvedStart + liCount - 1;
+        if (resolvedStart > 1) {
+          return `<ol start="${resolvedStart}"${attrsStr}>${olInner}</ol>`;
+        }
+        return fullMatch;
+      }
+    );
+
+    return html;
   };
 
   const openLightbox = (imgSrc: string) => {

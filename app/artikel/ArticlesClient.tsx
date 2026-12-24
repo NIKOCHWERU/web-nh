@@ -115,7 +115,8 @@ const ArticlesClient = () => {
         !q ||
         (a.title || '').toLowerCase().includes(q) ||
         (a.excerpt || '').toLowerCase().includes(q) ||
-        (a.category?.name || '').toLowerCase().includes(q);
+        (a.category?.name || '').toLowerCase().includes(q) ||
+        (Array.isArray(a.tags) && a.tags.some((tag: string) => String(tag).toLowerCase().includes(q)));
       return matchesCat && matchesSearch;
     });
   }, [articles, selectedCategory, searchQuery]);
@@ -159,9 +160,9 @@ const ArticlesClient = () => {
               </div>
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-white leading-tight">
                 {locale === 'en' ? (
-                  <>Trusted Legal <span className="text-gold">Insights &amp; News</span></>
+                  <>Trusted Legal <span className="text-gold">Insights <span className="font-sans font-bold">&amp;</span> News</span></>
                 ) : (
-                  <>Wawasan &amp; Analisis <span className="text-gold">Hukum Terpercaya</span></>
+                  <>Wawasan <span className="font-sans font-bold">&amp;</span> Analisis <span className="text-gold">Hukum Terpercaya</span></>
                 )}
               </h1>
               <p className="text-gray-300 text-sm mt-2.5 leading-relaxed font-light">
