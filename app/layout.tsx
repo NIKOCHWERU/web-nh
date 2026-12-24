@@ -68,7 +68,7 @@ export default function RootLayout({
   return (
     <LanguageProvider>
       <html lang="id" className={`${nunitoSans.variable} scroll-smooth`}>
-        <body className={`${nunitoSans.className} antialiased font-sans`}>
+        <body className="antialiased font-sans">
           <script
             type="application/ld+json"
             dangerouslySetInnerHTML={{

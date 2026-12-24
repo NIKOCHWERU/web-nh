@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700&display=swap');
 @import "tailwindcss";
 
 @theme {
@@ -6,8 +7,8 @@
   --color-secondary: #161618;
   --color-navbar: #0A0A0B;
 
-  --font-sans: var(--font-nunito-sans), 'Nunito Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  --font-serif: var(--font-nunito-sans), 'Nunito Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-sans: 'Inter', var(--font-geist-sans);
+  --font-serif: 'Playfair Display', serif;
 }
 
 :root {
@@ -24,19 +25,12 @@
 
 html {
   scroll-behavior: smooth;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  font-family: var(--font-nunito-sans), 'Nunito Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-nunito-sans), 'Nunito Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-}
-
-h1, h2, h3, h4, h5, h6 {
-  font-weight: 700;
+  font-family: var(--font-sans);
 }
 
 .bg-navy {
@@ -154,4 +148,24 @@ h1, h2, h3, h4, h5, h6 {
 }
 .no-scrollbar::-webkit-scrollbar {
   display: none;
+}
+
+/* Scoped Nunito Sans + Helvetica Neue font ONLY for Articles pages (/artikel & /artikel/[slug]) */
+.article-nunito-scope {
+  --font-sans: var(--font-nunito-sans), 'Nunito Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-serif: var(--font-nunito-sans), 'Nunito Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-family: var(--font-nunito-sans), 'Nunito Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+.article-nunito-scope h1,
+.article-nunito-scope h2,
+.article-nunito-scope h3,
+.article-nunito-scope h4,
+.article-nunito-scope h5,
+.article-nunito-scope h6 {
+  font-family: var(--font-nunito-sans), 'Nunito Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-weight: 700;
+}
+.article-nunito-scope .font-serif,
+.article-nunito-scope .font-sans {
+  font-family: var(--font-nunito-sans), 'Nunito Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
 }
