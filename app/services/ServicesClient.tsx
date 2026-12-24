@@ -133,7 +133,7 @@ const ServicesInner = () => {
     };
 
     return (
-        <div className="pt-20 bg-navy min-h-screen">
+        <div className="pt-[72px] bg-navy min-h-screen">
             {/* HEADER SERVICES */}
             <section className="bg-navy text-white py-14 md:py-20 border-b border-white/10 relative overflow-hidden">
                 <div className="container mx-auto px-4 max-w-6xl relative z-10">

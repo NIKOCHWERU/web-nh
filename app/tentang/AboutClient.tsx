@@ -33,9 +33,9 @@ const AboutClient = () => {
   const legalScopes = t('about_page.legal_scope.items') as unknown as string[];
 
   return (
-    <div className="pt-20">
+    <div>
       {/* HERO SECTION */}
-      <section className="relative py-16 md:py-24 overflow-hidden bg-navy">
+      <section className="relative pt-32 pb-16 md:pt-36 md:pb-24 overflow-hidden bg-navy">
         {/* Background Image with Overlay */}
         <div className="absolute inset-0">
           <img

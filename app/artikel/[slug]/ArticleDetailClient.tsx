@@ -144,7 +144,7 @@ const ArticleDetailClient = ({ article }: { article: any }) => {
   );
 
   return (
-    <div className="article-nunito-scope pt-20 pb-16 bg-[#F8F9FA] min-h-screen font-sans">
+    <div className="article-nunito-scope pt-[72px] pb-16 bg-[#F8F9FA] min-h-screen font-sans">
       {/* Breadcrumb Strip */}
       <div className="bg-white border-b border-gray-200">
         <div className="container mx-auto px-4 max-w-6xl py-3 flex flex-wrap items-center justify-between gap-2 text-xs text-gray-500">

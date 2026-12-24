@@ -6,9 +6,9 @@ import { useLanguage } from "@/context/LanguageContext";
 export default function KontakPage() {
   const { t } = useLanguage();
   return (
-    <div className="pt-20 bg-gray-50 min-h-screen">
+    <div className="bg-gray-50 min-h-screen">
       {/* Header Banner */}
-      <section className="bg-navy text-white py-12 md:py-16 border-b border-white/10">
+      <section className="bg-navy text-white pt-28 pb-12 md:pt-32 md:pb-16 border-b border-white/10">
         <div className="container mx-auto px-4 max-w-6xl text-center">
           <h1 className="text-3xl md:text-5xl font-sans font-bold uppercase tracking-wide text-white mb-4">
             {t('contact_page.title')}

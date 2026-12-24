@@ -148,9 +148,9 @@ const ArticlesClient = () => {
   }
 
   return (
-    <div className="article-nunito-scope bg-[#F8F9FA] text-navy min-h-screen font-sans pt-20">
+    <div className="article-nunito-scope bg-[#F8F9FA] text-navy min-h-screen font-sans">
       {/* 1. NEWS MASTHEAD & SEARCH BAR */}
-      <section className="bg-navy text-white border-b-2 border-gold">
+      <section className="bg-navy text-white border-b-2 border-gold pt-[72px]">
         <div className="container mx-auto px-4 max-w-6xl py-8 md:py-10">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="max-w-2xl">
